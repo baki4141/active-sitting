@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active Sitting — University of Medicine 2, Yangon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0B1F4E;
+      --royal:     #1646A7;
+      --sky:       #3B82F6;
+      --aqua:      #06B6D4;
+      --pale:      #EFF6FF;
+      --white:     #FFFFFF;
+      --slate:     #64748B;
+      --light:     #F1F5F9;
+
+      --grad-hero: linear-gradient(135deg, #0B1F4E 0%, #1646A7 55%, #06B6D4 100%);
+      --grad-btn:  linear-gradient(135deg, #1646A7, #06B6D4);
+      --grad-video:linear-gradient(135deg, #0B1F4E 0%, #1A3A6B 60%, #0E7490 100%);
+
+      --r-sm: 10px;
+      --r-md: 18px;
+      --r-lg: 28px;
+
+      --shadow-card: 0 8px 40px rgba(11,31,78,.13);
+      --shadow-btn:  0 4px 20px rgba(22,70,167,.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--navy);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITY ── */
+    .section-label {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--aqua);
+      margin-bottom: .75rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .9rem 2rem;
+      background: rgba(11,31,78,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-brand {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--white);
+      letter-spacing: -.01em;
+    }
+
+    .nav-brand span { color: var(--aqua); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,.72);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--aqua); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      width: 22px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--grad-hero);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative floating rings */
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.07);
+      pointer-events: none;
+    }
+    .hero::before { width: 600px; height: 600px; top: -120px; right: -180px; }
+    .hero::after  { width: 420px; height: 420px; bottom: -100px; left: -120px; }
+
+    .hero-ring-mid {
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      border: 1px solid rgba(6,182,212,.09);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 720px;
+      animation: heroFade .9s ease both;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(6,182,212,.18);
+      border: 1px solid rgba(6,182,212,.35);
+      border-radius: 99px;
+      padding: .35rem 1rem;
+      margin-bottom: 1.8rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--aqua);
+    }
+
+    .hero-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #67e8f9, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,.78);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-divider {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--aqua), transparent);
+      border-radius: 2px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-inst {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--r-md);
+      padding: 1rem 1.75rem;
+      display: inline-block;
+    }
+
+    .hero-inst p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      font-weight: 400;
+    }
+
+    .hero-inst strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: .2rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.4);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      animation: bounceY 2s ease-in-out infinite;
+    }
+
+    .scroll-hint svg { width: 18px; height: 18px; }
+
+    @keyframes bounceY {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTIONS SHARED ── */
+    .section {
+      padding: 5rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.02em;
+      margin-bottom: .5rem;
+    }
+
+    .section-header p {
+      color: var(--slate);
+      font-size: .95rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── FLIPBOOK ── */
+    .flipbook-section {
+      background: var(--white);
+    }
+
+    .flipbook-wrap {
+      position: relative;
+      background: linear-gradient(145deg, #EFF6FF, #DBEAFE);
+      border: 1.5px solid rgba(59,130,246,.18);
+      border-radius: var(--r-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .flipbook-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(6,182,212,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .flipbook-corner {
+      position: absolute;
+      top: 1.2rem; left: 1.2rem;
+      display: flex;
+      gap: .4rem;
+    }
+
+    .flipbook-corner span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(22,70,167,.15);
+    }
+
+    /* ── IFRAME CONTAINER (FlipHTML5 embed — 4:3 ratio) ── */
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      padding-top: 75%; /* 4:3 ratio to match FlipHTML5 layout */
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* ── VIDEO SECTION ── */
+    .video-section {
+      background: var(--pale);
+    }
+
+    .video-card {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--grad-video);
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* animated gradient orb */
+    .video-card::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(6,182,212,.2) 0%, transparent 65%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1);   opacity: 1; }
+      50%      { transform: translate(-50%,-50%) scale(1.1); opacity: .7; }
+    }
+
+    .video-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .video-inner { position: relative; }
+
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: rgba(6,182,212,.2);
+      border: 1px solid rgba(6,182,212,.4);
+      border-radius: 99px;
+      padding: .3rem .9rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      margin-bottom: 1.4rem;
+    }
+
+    .coming-soon-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #67e8f9;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .2; }
+    }
+
+    .video-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: .75rem;
+      letter-spacing: -.02em;
+    }
+
+    .video-card h3 span { color: #67e8f9; }
+
+    .video-card p {
+      color: rgba(255,255,255,.55);
+      font-size: .9rem;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ── DOWNLOAD SECTION ── */
+    .download-section {
+      background: var(--white);
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .download-card {
+      background: var(--pale);
+      border: 1.5px solid rgba(59,130,246,.14);
+      border-radius: var(--r-md);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+
+    .download-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(22,70,167,.14);
+      border-color: var(--sky);
+    }
+
+    .download-icon {
+      width: 58px; height: 58px;
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .download-icon.pdf  { background: linear-gradient(135deg, #EF4444, #DC2626); }
+    .download-icon.vid  { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+
+    .download-icon svg { width: 26px; height: 26px; color: #fff; }
+
+    .download-card h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .download-card p {
+      font-size: .82rem;
+      color: var(--slate);
+      margin-top: -.5rem;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .7rem 1.5rem;
+      border-radius: 99px;
+      background: var(--grad-btn);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: .88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: filter .2s, transform .2s, box-shadow .2s;
+      letter-spacing: .01em;
+    }
+
+    .btn-download svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .btn-download:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(22,70,167,.42);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+      filter: brightness(.98);
+    }
+
+    /* ── FOOTER / CREDITS ── */
+    .footer-section {
+      background: linear-gradient(160deg, #0B1F4E 0%, #112266 100%);
+      padding: 5rem 1.5rem 3rem;
+    }
+
+    .footer-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-section .section-label { color: var(--aqua); }
+
+    .footer-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+      letter-spacing: -.02em;
+    }
+
+    .group-photo-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .group-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: calc(var(--r-lg) + 4px);
+      background: linear-gradient(135deg, var(--sky), var(--aqua));
+      z-index: 0;
+    }
+
+    .credits {
+      margin-top: 1.8rem;
+    }
+
+    .credits p {
+      font-family: 'Poppins', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .01em;
+    }
+
+    .credits .pipe { color: var(--aqua); margin: 0 .4rem; }
+
+    .footer-bar {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+      text-align: center;
+    }
+
+    .footer-bar p {
+      font-size: .75rem;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      nav { padding: .75rem 1.2rem; }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(11,31,78,.97);
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+
+      .section { padding: 3.5rem 1.2rem; }
+      .download-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <span class="nav-brand">Active<span>Sitting</span></span>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#pamphlet">Pamphlet</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#credits">Our Group</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 1. HERO SECTION                               -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-ring-mid"></div>
+
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <!-- chair icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h16M4 8v10M20 8v10M8 18v2M16 18v2M9 12h6"/>
+        </svg>
+        Health Education Initiative
+      </div>
+
+      <h1>Active<br><em>Sitting</em></h1>
+
+      <div class="hero-divider"></div>
+
+      <p class="hero-sub">Sit smart, move often, and stay healthy.</p>
+
+      <div class="hero-inst">
+        <strong>University of Medicine 2, Yangon</strong>
+        <p>Department of English</p>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+      Scroll
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 2. INTERACTIVE FLIPBOOK SECTION               -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section flipbook-section" id="pamphlet">
+    <div class="section-inner">
+
+      <div class="section-header reveal">
+        <span class="section-label">Interactive Pamphlet</span>
+        <h2>Flip Through Our Guide</h2>
+        <p>Click the pages to explore our full Active Sitting pamphlet in 3D.</p>
+      </div>
+
+      <div class="flipbook-wrap reveal">
+        <div class="flipbook-corner">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- FlipHTML5 embed — 4:3 ratio container -->
+        <div class="iframe-container">
+          <iframe src="https://online.fliphtml5.com/baki41/flat-1/"
+                  style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+                  allowfullscreen="true"
+                  webkitallowfullscreen="true"
+                  mozallowfullscreen="true">
+          </iframe>
+        </div>
+
+      </div><!-- /flipbook-wrap -->
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 3. AI VIDEO SECTION                           -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section video-section" id="video">
+    <div class="section-inner">
+
+      <div class="section-header reveal">
+        <span class="section-label">AI Animation</span>
+        <h2>Watch It Come to Life</h2>
+        <p>An AI-generated animation that brings active sitting concepts to motion.</p>
+      </div>
+
+      <div class="video-card reveal">
+        <div class="video-grid-lines"></div>
+        <div class="video-inner">
+          <div class="coming-soon-badge">
+            <span class="dot"></span>
+            Coming Soon
+          </div>
+          <h3>Active Sitting<br><span>AI Animation Video</span></h3>
+          <p>Our AI-generated educational animation is currently in production. Check back soon!</p>
+        </div>
+
+        <!--
+        ╔══════════════════════════════════════════════════════════════╗
+        ║  🎬 SWAP IN YOUR VIDEO HERE WHEN READY                       ║
+        ║  Delete the two divs above (video-grid-lines & video-inner) ║
+        ║  and uncomment the block below. Replace src with your file. ║
+        ╚══════════════════════════════════════════════════════════════╝
+
+        <video controls poster="video-thumbnail.jpg"
+               style="position:relative;z-index:1;width:100%;border-radius:12px;">
+          <source src="active-sitting-video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        -->
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 4. DOWNLOAD SECTION                           -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section class="section download-section" id="download">
+    <div class="section-inner">
+
+      <div class="section-header reveal">
+        <span class="section-label">Downloads</span>
+        <h2>Take It With You</h2>
+        <p>Download the pamphlet or video to share with others.</p>
+      </div>
+
+      <div class="download-grid">
+
+        <!-- PDF Download -->
+        <div class="download-card reveal">
+          <div class="download-icon pdf">
+            <!-- PDF icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Pamphlet PDF</h4>
+            <p>Full-resolution print-ready PDF</p>
+          </div>
+          <!-- ╔═══════════════════════════════════════════════════╗
+               ║  📥 PDF DOWNLOAD — replace href="#" with your file ║
+               ║  e.g. href="active-sitting-pamphlet.pdf"           ║
+               ╚═══════════════════════════════════════════════════╝ -->
+          <a href="#" class="btn-download" download="active-sitting-pamphlet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download PDF
+          </a>
+        </div>
+
+        <!-- Video Download -->
+        <div class="download-card reveal">
+          <div class="download-icon vid">
+            <!-- Video icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>AI Animation Video</h4>
+            <p>HD video file — available soon</p>
+          </div>
+          <!-- ╔══════════════════════════════════════════════════════╗
+               ║  🎬 VIDEO DOWNLOAD — replace href="#" with your file ║
+               ║  e.g. href="active-sitting-video.mp4"                ║
+               ╚══════════════════════════════════════════════════════╝ -->
+          <a href="#" class="btn-download" download="active-sitting-video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Video
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- 5. FOOTER & CREDITS SECTION                   -->
+  <!-- ══════════════════════════════════════════════ -->
+  <footer class="footer-section" id="credits">
+    <div class="footer-inner">
+
+      <span class="section-label">Our Team</span>
+      <h2>The People Behind This</h2>
+
+      <!-- Group photo -->
+      <div class="group-photo-wrap reveal">
+        <img src="group-photo.jpg" alt="Group 2 Photo"
+             style="position:relative;z-index:1;width:100%;max-width:600px;height:auto;border-radius:12px;display:block;margin:0 auto;" />
+      </div>
+
+      <div class="credits reveal">
+        <p>A Group Work by <strong>Group 2 (RN 11-20)</strong><span class="pipe">|</span>Year-2 (1/2026)</p>
+        <p style="margin-top:.4rem;font-size:.83rem;color:rgba(255,255,255,.45);">
+          University of Medicine 2, Yangon — Department of English
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bar">
+      <p>Active Sitting Health Education Pamphlet &copy; 2026 — University of Medicine 2, Yangon</p>
+    </div>
+  </footer>
+
+
+  <!-- ── JAVASCRIPT ── -->
+  <script>
+    /* Mobile nav toggle */
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    /* Close nav on link click */
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* Scroll reveal using IntersectionObserver */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          /* stagger siblings slightly */
+          const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+          const idx = siblings.indexOf(entry.target);
+          entry.target.style.transitionDelay = (idx * 80) + 'ms';
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    /* Smooth scroll for iOS Safari */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
